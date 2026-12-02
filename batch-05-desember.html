@@ -2,216 +2,166 @@
 <html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GM Mandarin — Skrip Video Batch Desember</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--brand:#123A73;--deep:#0A2650;--azure:#1E86C9;--gold:#A9781A;--goldbg:#FBF4DE;--bg:#F4F8FC;--card:#FFFFFF;--ink:#39445A;--gray:#7B8798;--line:#E4EBF3;
-        --L3:#1D9E75;--L4:#378ADD;--ORG:#6B5CA5}
+  :root{--brand:#1F3A5F;--deep:#16263D;--azure:#3B6EA8;--bg:#F6F7F9;--card:#FFFFFF;--ink:#4A5568;--gray:#8A94A3;--line:#E6E9EE;--chip:#F0F2F5;--warn:#FBF6EA;--warnink:#7A5B1E}
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--brand)}
-  .deck{height:100vh;overflow-y:scroll;scroll-behavior:smooth}
-  .panel{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:48px 72px;position:relative}
-  .inner{width:100%;max-width:1400px;margin:0 auto}
-  .split{display:flex;gap:60px;align-items:center}
-  .sinfo{width:400px;flex-shrink:0}
-  .sview{flex:1;min-width:0}
-  .snum{font-size:16px;font-weight:900;color:var(--brand);letter-spacing:.12em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .ltag{font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--lc) 14%,#fff);color:var(--lc);letter-spacing:.02em}
-  .stitle{font-size:36px;font-weight:900;margin:12px 0 16px;line-height:1.1;letter-spacing:-.01em;color:var(--deep)}
-  .sdesc{font-size:18px;color:var(--ink);line-height:1.6}
-  .sdesc b{color:var(--brand);font-weight:700}
-  .metaline{font-size:15px;color:var(--gray);font-weight:600;margin-top:14px}
-  .metaline b{color:var(--deep)}
-  .coverref{position:relative;z-index:2;margin-top:26px;background:#F1D48A;border-radius:14px;padding:16px 22px;display:inline-flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;max-width:920px}
-  .coverref .rlab{width:100%;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--deep);margin-bottom:2px}
-  .coverref a{font-size:14px;color:var(--deep);font-weight:800;text-decoration:underline}
-  .coverref a:hover{color:var(--brand)}
-  .msg{margin-top:18px;background:var(--goldbg);border:1px solid #E9D9B4;border-radius:14px;padding:15px 18px;font-size:15px;line-height:1.55;color:var(--ink)}
-  .msg b{color:var(--gold);font-weight:800}
-  .briefcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 16px 44px rgba(18,58,115,.09)}
-  .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin:0 0 10px}
-  .lab.mt{margin-top:20px}
-  .hookg{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-  .hb{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-  .hb span{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:5px}
-  .hb p{font-size:14px;line-height:1.4;color:var(--deep);font-weight:600;margin:0}
-  .beat{padding:11px 0;border-top:1px solid var(--line)}
-  .beat:first-of-type{border-top:0;padding-top:2px}
-  .bt{font-size:11px;font-weight:800;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,#fff);border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}
-  .vo{font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 5px;font-weight:500}
-  .vt{font-size:12.5px;line-height:1.5;color:var(--gray);margin:0}
-  .vt b{color:var(--deep);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-  .cmp{display:flex;gap:10px;margin:8px 0 4px}
-  .cmpcol{flex:1;border-radius:10px;padding:10px 12px}
-  .cmpcol.bad{background:#FDEEEE;border:1px solid #F3C7C7}
-  .cmpcol.good{background:#EAF7F0;border:1px solid #BEE7D3}
-  .cmpcol .ic{font-size:13px;font-weight:900;letter-spacing:.03em}
-  .cmpcol.bad .ic{color:#C0392B}
-  .cmpcol.good .ic{color:#1D9E75}
-  .cmpcol p{font-size:13px;color:var(--ink);line-height:1.4;margin-top:5px;font-weight:600}
-  .ctaline{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .cta{display:inline-flex;align-items:center;gap:6px;background:var(--azure);color:#fff;font-size:15px;font-weight:800;padding:11px 20px;border-radius:11px}
-  .ctan{font-size:13.5px;color:var(--gray);flex:1;min-width:160px}
-  .noCta{display:inline-flex;align-items:center;gap:6px;background:#EEF1F6;color:var(--gray);font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:11px;border:1px dashed #C9D3E0}
-  .cover{background:linear-gradient(125deg,#0A2650 0%,#123A73 48%,#1E86C9 100%);color:#fff;overflow:hidden}
-  .cover::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;background:#E0A93A;opacity:.9;transform:rotate(45deg)}
-  .cover::before{content:"";position:absolute;left:-120px;bottom:-150px;width:360px;height:360px;border:34px solid rgba(255,255,255,.08);border-radius:50%}
-  .ckick{font-size:18px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#F1D48A;position:relative;z-index:2}
-  .ctitle{font-size:64px;font-weight:900;line-height:1.08;margin:16px 0 12px;position:relative;z-index:2;letter-spacing:-.02em}
-  .cperiod{font-size:25px;font-weight:700;color:#DCEAF9;position:relative;z-index:2}
-  .cmeta{font-size:16px;color:#B9D2ED;margin-top:20px;position:relative;z-index:2;line-height:1.5}
-  .cbadges{position:relative;z-index:2;margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-  .cbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;color:#fff}
-  .cscroll{position:absolute;bottom:40px;left:72px;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F1D48A;display:flex;align-items:center;gap:12px;z-index:2}
-  .cscroll .arw{width:24px;height:24px;border-right:3px solid #F1D48A;border-bottom:3px solid #F1D48A;transform:rotate(45deg);animation:bounce 1.5s infinite}
-  @keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(5px,5px)}}
-  .dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:60}
-  .dot{width:12px;height:12px;border-radius:50%;background:#C9D8EA;border:none;cursor:pointer;transition:.2s;padding:0}
-  .dot:hover{background:#7FA6CE;transform:scale(1.2)}
-  .dot.on{background:var(--brand);transform:scale(1.35)}
-  .hbank{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .hbank .hb p{font-weight:500;margin-top:4px}
-  .hbank .hb .vt{margin-top:6px}
-  .dos{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--ink)}
-  .dos b{color:var(--deep);font-size:12px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
-  .scn{padding:14px 0;border-top:1px solid var(--line)}
-  .scn:first-of-type{border-top:0;padding-top:2px}
-  .row{display:grid;grid-template-columns:120px 1fr;gap:10px;margin-top:6px;font-size:14px;line-height:1.5}
-  .row .k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gray);padding-top:2px}
-  .row ul{margin:0;padding-left:18px;color:var(--ink)}
-  .row li{margin:2px 0}
-  .row .say{color:var(--deep);font-weight:600}
-  .row .txt{color:var(--azure);font-weight:700}
-  @media(max-width:960px){
-    .row{grid-template-columns:1fr;gap:2px}
-    .hbank{grid-template-columns:1fr}
-    .panel{padding:30px 22px}
-    .split{flex-direction:column;gap:26px;align-items:stretch}
-    .sinfo{width:100%}
-    .ctitle{font-size:29px}
-    .stitle{font-size:22px}
-    .sdesc{font-size:15px}
-    .hookg{grid-template-columns:1fr}
-    .cmp{flex-direction:column}
-    .coverref{flex-direction:column;gap:8px}
-    .cscroll{left:22px}
-    .dots{display:none}
-    .cover::after,.cover::before{display:none}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+  .hero{background:var(--card);border-bottom:1px solid var(--line);padding:56px 0 64px}
+  .kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .hero h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:12px 0 10px;color:var(--deep)}
+  .hero p{font-size:17px;color:var(--ink);font-weight:500}
+
+  .prep{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:32px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .box h2{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+  .rules{list-style:none}
+  .rules li{font-size:15px;color:var(--deep);font-weight:600;padding:7px 0;border-top:1px solid var(--line)}
+  .rules li:first-child{border-top:0;padding-top:0}
+  .rules li span{color:var(--gray);font-weight:500}
+  .promo{font-size:15px;color:var(--deep);font-weight:600;line-height:1.7}
+  .assets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .btn{display:inline-block;font-size:13.5px;font-weight:600;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-decoration:none}
+  .btn:hover{background:var(--chip)}
+
+  .video{padding:72px 0 8px}
+  .vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .vnum{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--brand)}
+  .vtype{font-size:12px;font-weight:700;color:var(--gray)}
+  .video h3{font-size:28px;font-weight:800;color:var(--deep);letter-spacing:-.01em;line-height:1.15;margin:6px 0 20px}
+  .vgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+  .side .box{padding:18px 20px}
+  .side p{font-size:14.5px;color:var(--deep);font-weight:500}
+  .side ul{list-style:none}
+  .side li{font-size:14px;padding:3px 0;color:var(--ink)}
+  .side li::before{content:"– ";color:var(--gray);font-weight:700}
+  .wait{background:var(--warn);border:0}
+  .wait h2{color:var(--warnink)}
+  .wait li::before{content:"• ";color:var(--warnink)}
+
+  .scenes{display:flex;flex-direction:column;gap:12px}
+  .scene{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+  .stop{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.04em}
+  .stop .shot{font-weight:600;letter-spacing:0;text-align:right}
+  .say{overflow-wrap:anywhere;font-size:18px;font-weight:600;color:var(--deep);line-height:1.45;margin:8px 0 10px}
+  .ost{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);background:var(--chip);border-radius:8px;padding:4px 10px}
+  .ost small{font-weight:600;color:var(--gray);margin-right:6px}
+  .ph{background:var(--warn);color:var(--warnink);border-radius:4px;padding:0 4px}
+  details.edit{margin-top:4px;background:transparent;border:1px dashed #C9D3E0;border-radius:14px;padding:12px 18px}
+  details.edit summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--gray)}
+  details.edit ul{margin:10px 0 2px 18px;font-size:14px}
+  details.edit li{padding:2px 0}
+  .end{height:80px}
+
+  @media(max-width:860px){
+    .wrap{padding:0 18px}
+    .hero{padding:44px 0 48px}
+    .hero h1{font-size:34px}
+    .hero p{font-size:16px}
+    .prep{grid-template-columns:1fr}
+    .vgrid{grid-template-columns:minmax(0,1fr)}
+    .side{position:static}
+    .video{padding-top:52px}
+    .video h3{font-size:24px}
+    .say{font-size:17px}
   }
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
 
-  <section class="panel cover" id="p0">
-    <div class="inner">
-      <div class="ckick">GM Mandarin · Skrip Video</div>
-      <div class="ctitle">Batch Desember — Promo Kelas Anak Januari</div>
-      <div class="cperiod">3 video · vertikal 9:16 · ±20–30 detik per video</div>
-      <div class="cmeta">Kelas baru mulai awal Januari · promo berlaku bulan ini: biaya daftar Rp0 + sesi pertama gratis + ajak 1 teman potong Rp50 ribu</div>
-      <div class="cbadges">
-        <div class="cbadge">Sapaan ke penonton: "papi mami"</div>
-        <div class="cbadge">Sebut brand: "GM Mandarin" (jangan "Guang Ming")</div>
-        <div class="cbadge">Nada santai kayak ngobrol, bukan baca iklan</div>
-        <div class="cbadge">Kamu narator, jangan ngaku punya anak atau jadi ortu murid</div>
-        <div class="cbadge">Penutup semua video: "Isi formnya, klik di sini"</div>
-      </div>
-      <div class="coverref" style="margin-bottom:14px">
-        <div class="rlab">Aset buat edit (download ke iPhone)</div>
-        <a href="https://drive.google.com/file/d/1j3aOApnJ5nAbNycs4nBJC-TvIlKd06rM/view" target="_blank">Video peserta kelas anak latihan nada (26 dtk) ↗</a>
-        <a href="https://drive.google.com/drive/folders/1rAYEM8dKtJjU7BKz-06-ZL6YK3HBnqAu" target="_blank">Klip rekaman kelas Zoom (Clip1–5) ↗</a>
-        <a href="https://drive.google.com/file/d/1dNrtl4RPTXtd4PpmHvqaOJnRyqNPSkeJ/view" target="_blank">Logo GM Mandarin (PNG) ↗</a>
-        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--deep)">Di klip kelas ada nama akun Zoom (nama lama &amp; nama anak): tutup pakai stiker / efek blur di CapCut.</p>
-      </div><br>
-      <div class="coverref" style="margin-bottom:14px">
-        <div class="rlab">Siapa yang nonton</div>
-        <p style="margin:0;font-size:14px;font-weight:700;color:var(--deep);line-height:1.5">Papi mami usia 30–45 yang anaknya SD–SMP. Lagi ngatur kegiatan anak buat semester baru dan libur sekolah. Mereka nyari alasan buat mulai sekarang, bukan nanti. Promo bulan ini adalah alasannya, jadi angka promo harus jelas kedengaran.</p>
-      </div><br>
-      <div class="coverref">
-        <div class="rlab">Cara pakai</div>
-        <p style="margin:0;font-size:14px;font-weight:700;color:var(--deep)">Tiap halaman = 1 video. Kolom kiri: cara rekam &amp; yang perlu diperhatikan. Kolom kanan: kalimat per scene, urut dari atas ke bawah. Kalimat boleh disesuaikan sedikit biar natural, angka promo jangan diubah.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GM Mandarin · Skrip Video</div>
+    <h1>Batch Desember</h1>
+    <p>3 video · vertikal 9:16 · ±20 detik · promo kelas anak Januari</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="prep">
+    <div class="box">
+      <h2>Aturan tetap</h2>
+      <ul class="rules">
+        <li>Panggil penonton "papi mami"</li>
+        <li>Sebut "GM Mandarin" <span>(bukan "Guang Ming")</span></li>
+        <li>Kamu narator <span>(jangan ngaku punya anak / ortu murid)</span></li>
+        <li>Nada ngobrol, bukan baca iklan</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Promo yang disebut</h2>
+      <div class="promo">Daftar bulan ini Rp0 (biasanya Rp100 ribu)<br>Sesi pertama gratis<br>Ajak 1 teman: potong Rp50 ribu<br>Kelas baru mulai awal Januari</div>
+      <div class="assets">
+        <a class="btn" href="https://drive.google.com/file/d/1j3aOApnJ5nAbNycs4nBJC-TvIlKd06rM/view" target="_blank">Video peserta ↗</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1rAYEM8dKtJjU7BKz-06-ZL6YK3HBnqAu" target="_blank">Klip kelas Zoom ↗</a>
+        <a class="btn" href="https://drive.google.com/file/d/1dNrtl4RPTXtd4PpmHvqaOJnRyqNPSkeJ/view" target="_blank">Logo ↗</a>
       </div>
     </div>
-    <div class="cscroll">Scroll <span class="arw"></span></div>
-  </section>
+  </div>
 
-  <section class="panel brief" id="pb0" style="--lc:var(--L4)">
-    <div class="inner"><div class="split">
-      <div class="sinfo">
-        <div class="snum">VIDEO · 01 <span class="ltag">Bukti</span></div>
-        <div class="stitle">Peserta kelas anak, coba dengerin nadanya</div>
-        <div class="sdesc">Kamu react ke video peserta kelas anak yang lagi latihan 4 nada Mandarin. Video anaknya di atas, kamu di bawah (green screen), terus ditutup promo bulan ini.</div>
-        <div class="msg"><b>Cara rekam:</b> Rekam to-camera dengan background polos, posisi kamu di setengah bawah frame. Sisakan ruang di atas buat video anak. Sering nengok / nunjuk ke atas, kayak lagi nonton bareng.</div>
-        <div class="dos"><b>Perhatikan</b>• Sebut anaknya "peserta kelas anak", jangan sebut nama atau umur<br>• Jangan janji "lancar dalam X bulan", cukup "nadanya udah rapi"<br>• Biarin suara anak kedengaran jelas, jangan ditimpa omongan kamu<br></div>
-        <div class="dos"><b>Pas edit di CapCut</b>• Video anak taruh di setengah atas layar (Overlay), kamu di bawah<br>• Volume anak 100% pas dia ngomong, turunin pas kamu ngomong<br>• Teks "mā = mama" &amp; "mǎ = kuda" muncul pas kamu nyebut<br></div>
+  <!-- VIDEO 01 -->
+  <section class="video">
+    <div class="vhead"><span class="vnum">VIDEO 01</span><span class="vtype">React video peserta · ±25 dtk</span></div>
+    <h3>Peserta kelas anak, coba dengerin nadanya</h3>
+    <div class="vgrid">
+      <aside class="side">
+        <div class="box"><h2>Cara rekam</h2><p>To-camera, background polos. Kamu di setengah bawah layar, atasnya buat video peserta.</p></div>
+        <div class="box"><h2>Jangan</h2><ul><li>Sebut nama / umur anak</li><li>Janji "lancar dalam X bulan"</li><li>Ngomong pas suara anak lagi bunyi</li></ul></div>
+      </aside>
+      <div class="scenes">
+        <div class="scene"><div class="stop"><span>SCENE 1 · 0–3 dtk</span><span class="shot">Video peserta (detik 0–3)</span></div><div class="say">"Ini peserta kelas anak GM Mandarin. Coba dengerin nadanya."</div><span class="ost"><small>Teks</small>PESERTA KELAS ANAK</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 2 · 3–9 dtk</span><span class="shot">To-camera</span></div><div class="say">"Mandarin punya empat nada. Salah nada, beda arti. Mā itu mama, mǎ itu kuda."</div><span class="ost"><small>Teks</small>mā = mama · mǎ = kuda</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 3 · 9–16 dtk</span><span class="shot">Video peserta (detik 8–20)</span></div><div class="say">"Baru <span class="ph">[lama belajar]</span> belajar, nadanya udah rapi gini."</div><span class="ost"><small>Teks</small>Baru <span class="ph">[lama belajar]</span> belajar</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 4 · 16–22 dtk</span><span class="shot">Klip kelas Zoom</span></div><div class="say">"Kelasnya kecil, maks sepuluh anak. Tiap anak kebagian ngomong."</div><span class="ost"><small>Teks</small>Maks 10 anak · Guru HSK 5</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 5 · 22–28 dtk</span><span class="shot">To-camera, nunjuk ke bawah</span></div><div class="say">"Bulan ini daftarnya nol rupiah, sesi pertama gratis. Isi formnya, klik di sini."</div><span class="ost"><small>Teks</small>Isi form, klik di sini</span></div>
+        <details class="edit"><summary>Catatan edit CapCut</summary><ul><li>Video peserta di setengah atas layar (Overlay), kamu di bawah</li><li>Volume anak 100% pas dia ngomong, turunin pas kamu ngomong</li><li>Nama akun Zoom ditutup stiker / blur</li><li>Penutup 2 dtk: logo + "Daftar Rp0 · Sesi pertama gratis"</li></ul></details>
       </div>
-      <div class="sview"><div class="briefcard">
-        <div class="lab">Skrip per scene</div>
-        <div class="scn"><span class="bt">Scene 1</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Ini peserta kelas anak GM Mandarin. Coba dengerin nadanya.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Buka langsung dengan video anak detik 0–3 (&quot;ā á ǎ à&quot;), suaranya kedengaran</li><li>Kamu di bawah, nunjuk ke atas, ekspresi kagum kecil</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">PESERTA KELAS ANAK</span></div></div>
-        <div class="scn"><span class="bt">Scene 2</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Mandarin itu punya empat nada. Salah nada, artinya beda. Mā itu mama, mǎ itu kuda.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Video anak di-pause, kamu ngomong ke kamera</li><li>Di CapCut: 2 teks muncul bergantian:<ul><li>mā = mama</li><li>mǎ = kuda</li></ul></li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">4 nada, beda arti</span></div></div>
-        <div class="scn"><span class="bt">Scene 3</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Belajarnya baru [LAMA BELAJAR], tapi nadanya udah rapi gini.&quot; <span style="background:#fff3cd;color:#8a5a00;font-weight:700;padding:0 4px;border-radius:3px">⚠ perlu konfirmasi</span></span></div><div class="row"><span class="k">Footage</span><ul><li>Lanjut video anak detik 8–20 (o, e, i, u)</li><li>Kamu angguk-angguk di bawah</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Baru [LAMA BELAJAR] belajar</span></div></div>
-        <div class="scn"><span class="bt">Scene 4</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Kelasnya kecil, maksimal sepuluh anak. Jadi tiap anak kebagian ngomong, dan gurunya betulin satu-satu.&quot; <span style="background:#fff3cd;color:#8a5a00;font-weight:700;padding:0 4px;border-radius:3px">⚠ perlu konfirmasi</span></span></div><div class="row"><span class="k">Footage</span><ul><li>Sisipin klip kelas dari folder Aset (±3 detik), pilih bagian murid jawab guru</li><li>Di CapCut: 3 teks muncul satu-satu:<ul><li>✓ Maks 10 anak</li><li>✓ Tiap anak kebagian ngomong</li><li>✓ Guru HSK 5</li></ul></li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Kelas kecil, tiap anak ngomong</span></div></div>
-        <div class="scn"><span class="bt">Scene 5</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Bulan ini daftarnya nol rupiah, sesi pertamanya gratis. Kelas baru mulai awal Januari. Isi formnya, klik di sini.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Medium shot, senyum, nunjuk ke bawah (ke arah tombol iklan)</li><li>Penutup ±2 detik: logo GM Mandarin + teks &quot;Daftar Rp0 · Sesi pertama gratis&quot;</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Isi form, klik di sini</span></div></div>
-      </div></div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="panel brief" id="pb1" style="--lc:var(--ORG)">
-    <div class="inner"><div class="split">
-      <div class="sinfo">
-        <div class="snum">VIDEO · 02 <span class="ltag">Promo</span></div>
-        <div class="stitle">Mau mulai Januari? Daftarnya jangan nunggu Januari</div>
-        <div class="sdesc">Kamu ngobrol ke kamera, jelasin promo bulan ini satu per satu. Tiap angka muncul sebagai teks besar di CapCut.</div>
-        <div class="msg"><b>Cara rekam:</b> Rekam to-camera, posisi kamu agak ke kiri frame (sisakan ruang di kanan buat teks angka). Siapin 1 kartu kertas bertulis &quot;Rp100.000&quot; buat Scene 2.</div>
-        <div class="dos"><b>Perhatikan</b>• Angka diucapkan pelan dan jelas: &quot;seratus ribu jadi nol&quot;, &quot;lima puluh ribu&quot;<br>• Jangan bilang &quot;kuota tinggal sedikit&quot; atau angka kuota (belum ada data)<br>• Potongan teman = potongan Rp50 ribu di pembayaran, jangan dibilang &quot;gratis sebulan&quot;<br></div>
-        <div class="dos"><b>Pas edit di CapCut</b>• Kartu &quot;Rp100.000&quot; di Scene 2 dicoret pakai garis merah, terus muncul &quot;Rp0&quot;<br>• Klip kelas cukup 1 potong di Scene 3<br></div>
+  <!-- VIDEO 02 -->
+  <section class="video">
+    <div class="vhead"><span class="vnum">VIDEO 02</span><span class="vtype">Promo to-camera · ±20 dtk</span></div>
+    <h3>Mau mulai Januari? Daftarnya jangan nunggu Januari</h3>
+    <div class="vgrid">
+      <aside class="side">
+        <div class="box"><h2>Cara rekam</h2><p>To-camera, posisi agak ke kiri (kanan buat teks angka). Siapin kartu kertas bertulis "Rp100.000".</p></div>
+        <div class="box"><h2>Jangan</h2><ul><li>Sebut angka kuota / "tinggal sedikit"</li><li>Bilang potongan teman "gratis sebulan"</li><li>Ngomong angka kecepetan</li></ul></div>
+      </aside>
+      <div class="scenes">
+        <div class="scene"><div class="stop"><span>SCENE 1 · 0–3 dtk</span><span class="shot">Close-up, gestur "stop"</span></div><div class="say">"Mau anaknya mulai Mandarin Januari? Daftarnya jangan nunggu Januari."</div><span class="ost"><small>Teks</small>DAFTAR BULAN INI = Rp0</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 2 · 3–8 dtk</span><span class="shot">Pegang kartu Rp100.000</span></div><div class="say">"Daftar bulan ini, biaya pendaftaran seratus ribu jadi nol."</div><span class="ost"><small>Teks</small>Rp100.000 → Rp0</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 3 · 8–12 dtk</span><span class="shot">Klip kelas Zoom</span></div><div class="say">"Sesi pertamanya juga gratis, buat nyobain dulu."</div><span class="ost"><small>Teks</small>Sesi pertama gratis</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 4 · 12–16 dtk</span><span class="shot">To-camera, angkat 1 jari</span></div><div class="say">"Ajak satu temannya, potong lima puluh ribu lagi."</div><span class="ost"><small>Teks</small>+1 teman = −Rp50 ribu</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 5 · 16–22 dtk</span><span class="shot">To-camera, nunjuk ke bawah</span></div><div class="say">"Kelas baru mulai awal Januari. Isi formnya, klik di sini."</div><span class="ost"><small>Teks</small>Isi form, klik di sini</span></div>
+        <details class="edit"><summary>Catatan edit CapCut</summary><ul><li>Scene 2: kartu dicoret garis merah, lalu muncul "Rp0" besar</li><li>Teks angka muncul di ruang kosong sebelah kanan</li><li>Penutup 2 dtk: logo + "Daftar Rp0 · Sesi pertama gratis"</li></ul></details>
       </div>
-      <div class="sview"><div class="briefcard">
-        <div class="lab">Skrip per scene</div>
-        <div class="scn"><span class="bt">Scene 1</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Papi mami mau anaknya mulai les Mandarin Januari? Daftarnya jangan nunggu Januari.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Close-up wajah, langsung ngomong di frame pertama</li><li>Gestur tangan &quot;stop&quot; di kata &quot;jangan nunggu&quot;</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">DAFTAR BULAN INI = Rp0</span></div></div>
-        <div class="scn"><span class="bt">Scene 2</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Soalnya daftar bulan ini, biaya pendaftaran yang biasanya seratus ribu jadi nol.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Kamu pegang kartu &quot;Rp100.000&quot; di depan dada</li><li>Di CapCut: kartu dicoret garis merah, muncul teks besar &quot;Rp0&quot;</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Biaya daftar Rp100.000 → Rp0</span></div></div>
-        <div class="scn"><span class="bt">Scene 3</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Terus sesi pertamanya gratis. Jadi anaknya bisa nyobain dulu.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Sisipin klip kelas dari folder Aset (±3 detik), pilih bagian murid jawab guru</li><li>Balik ke kamu, senyum</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Sesi pertama gratis</span></div></div>
-        <div class="scn"><span class="bt">Scene 4</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Ajak satu temannya ikut daftar, potong lima puluh ribu lagi.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Medium shot, angkat 1 jari di kata &quot;satu temannya&quot;</li><li>Di CapCut: teks &quot;+1 teman = −Rp50 ribu&quot; muncul di kanan</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Ajak 1 teman: −Rp50 ribu</span></div></div>
-        <div class="scn"><span class="bt">Scene 5</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Kelas baru mulai awal Januari, online dari rumah, maksimal sepuluh anak sekelas. Isi formnya, klik di sini.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Medium shot, senyum, nunjuk ke bawah</li><li>Penutup ±2 detik: logo GM Mandarin + teks &quot;Daftar Rp0 · Sesi pertama gratis&quot;</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Isi form, klik di sini</span></div></div>
-      </div></div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="panel brief" id="pb2" style="--lc:var(--ORG)">
-    <div class="inner"><div class="split">
-      <div class="sinfo">
-        <div class="snum">VIDEO · 03 <span class="ltag">Promo</span></div>
-        <div class="stitle">Libur 3 minggu, anaknya cuma main HP?</div>
-        <div class="sdesc">Video tanpa wajah kamu: footage tangan anak main HP, video peserta kelas anak, klip kelas, plus suara kamu. Bisa diedit sendiri tanpa rekam talent.</div>
-        <div class="msg"><b>Cara rekam:</b> Rekam suara dulu di ruangan tenang (Voice Memo / langsung di CapCut). Footage Scene 1: close-up tangan anak scroll HP di sofa, wajah nggak perlu kelihatan. Kalau nggak ada anak buat direkam, pakai stok video tanpa wajah.</div>
-        <div class="dos"><b>Perhatikan</b>• Jangan nyindir ortu (&quot;ortunya cuek&quot;, dll.), cukup gambarin liburan yang kosong<br>• Layar HP di Scene 1 jangan nunjukin aplikasi / merek tertentu<br>• Angka promo sama persis dengan Video 02<br></div>
-        <div class="dos"><b>Pas edit di CapCut</b>• Susun potongan footage ngikutin suara<br>• Teks promo di Scene 3–4 muncul satu-satu, tiap teks tahan ±1 detik<br></div>
+  <!-- VIDEO 03 -->
+  <section class="video">
+    <div class="vhead"><span class="vnum">VIDEO 03</span><span class="vtype">Tanpa wajah, suara + footage · ±18 dtk</span></div>
+    <h3>Libur 3 minggu, anaknya cuma main HP?</h3>
+    <div class="vgrid">
+      <aside class="side">
+        <div class="box"><h2>Cara rekam</h2><p>Rekam suara dulu di ruangan tenang, terus susun footage ngikutin suara. Nggak perlu muka.</p></div>
+        <div class="box"><h2>Jangan</h2><ul><li>Nyindir ortu ("ortunya cuek")</li><li>Nunjukin aplikasi / merek di layar HP</li><li>Angka promo beda dari Video 02</li></ul></div>
+      </aside>
+      <div class="scenes">
+        <div class="scene"><div class="stop"><span>SCENE 1 · 0–3 dtk</span><span class="shot">Tangan anak scroll HP di sofa</span></div><div class="say">"Libur tiga minggu, anaknya cuma main HP?"</div><span class="ost"><small>Teks</small>Libur 3 minggu = main HP?</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 2 · 3–6 dtk</span><span class="shot">Video peserta (detik 0–4)</span></div><div class="say">"Coba ganti satu sesinya pakai ini."</div><span class="ost"><small>Teks</small>Ganti 1 sesi pakai ini</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 3 · 6–11 dtk</span><span class="shot">Klip kelas Zoom</span></div><div class="say">"Sesi pertama gratis, biaya daftarnya nol rupiah."</div><span class="ost"><small>Teks</small>Sesi pertama gratis · Daftar Rp0</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 4 · 11–14 dtk</span><span class="shot">Klip kelas lain</span></div><div class="say">"Ajak satu temannya, potong lima puluh ribu."</div><span class="ost"><small>Teks</small>+1 teman = −Rp50 ribu</span></div>
+        <div class="scene"><div class="stop"><span>SCENE 5 · 14–18 dtk</span><span class="shot">Logo GM Mandarin</span></div><div class="say">"Januari lanjut kelas baru. Isi formnya, klik di sini."</div><span class="ost"><small>Teks</small>Isi form, klik di sini</span></div>
+        <details class="edit"><summary>Catatan edit CapCut</summary><ul><li>Teks muncul satu-satu, tiap teks tahan ±1 dtk</li><li>Nama akun Zoom ditutup stiker / blur</li><li>Footage Scene 1 boleh stok video tanpa wajah</li></ul></details>
       </div>
-      <div class="sview"><div class="briefcard">
-        <div class="lab">Skrip per scene</div>
-        <div class="scn"><span class="bt">Scene 1</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Libur sekolah tiga minggu. Anaknya cuma main HP?&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Close-up tangan anak scroll HP sambil rebahan di sofa</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Libur 3 minggu = main HP?</span></div></div>
-        <div class="scn"><span class="bt">Scene 2</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Coba ganti satu sesinya pakai ini.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Cut ke video peserta kelas anak detik 0–4 (&quot;ā á ǎ à&quot;), suaranya kedengaran</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Ganti 1 sesinya pakai ini</span></div></div>
-        <div class="scn"><span class="bt">Scene 3</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Sesi pertama kelas Mandarin di GM Mandarin, gratis. Biaya daftarnya juga nol rupiah, khusus bulan ini.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Sisipin klip kelas dari folder Aset (±4 detik)</li><li>Di CapCut: 2 teks muncul satu-satu:<ul><li>Sesi pertama: gratis</li><li>Biaya daftar: Rp0</li></ul></li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Sesi pertama gratis · daftar Rp0</span></div></div>
-        <div class="scn"><span class="bt">Scene 4</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Ajak satu temannya, potong lima puluh ribu.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Klip kelas lain (±2 detik), bagian beberapa anak di layar Zoom</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Ajak 1 teman: −Rp50 ribu</span></div></div>
-        <div class="scn"><span class="bt">Scene 5</span><div class="row"><span class="k">Diucapkan</span><span class="say">&quot;Januari lanjut kelas baru, mulai dari nol. Isi formnya, klik di sini.&quot;</span></div><div class="row"><span class="k">Footage</span><ul><li>Penutup ±3 detik: logo GM Mandarin + teks &quot;Kelas baru mulai awal Januari&quot;</li></ul></div><div class="row"><span class="k">Teks di layar</span><span class="txt">Isi form, klik di sini</span></div></div>
-      </div></div>
-    </div></div>
+    </div>
   </section>
-
+  <div class="end"></div>
 </div>
-
-
-
-<div class="dots" id="dots"></div>
-
-<script>
-(function(){
-  var panels=document.querySelectorAll('.panel');var dotsEl=document.getElementById('dots');var dots=[];
-  panels.forEach(function(p,i){var b=document.createElement('button');b.className='dot'+(i===0?' on':'');b.title=p.id;
-    b.addEventListener('click',function(){p.scrollIntoView({behavior:'smooth'});});dotsEl.appendChild(b);dots.push(b);});
-  var ob=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var idx=[].indexOf.call(panels,x.target);dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});}})},{root:document.getElementById('deck'),threshold:.5});
-  panels.forEach(function(p){ob.observe(p);});
-})();
-</script>
 
 </body></html>
