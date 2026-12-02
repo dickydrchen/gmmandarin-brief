@@ -39,6 +39,18 @@
   .soonbadge{flex-shrink:0;font-size:13px;font-weight:700;color:var(--gray);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 20px}
   .batch.checking .soonbadge{animation:pulse 1.3s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .arsip{margin-top:34px}
+  .arsip summary{cursor:pointer;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);padding:10px 0;list-style:none}
+  .arsip summary::-webkit-details-marker{display:none}
+  .arsip summary::before{content:"▸ ";color:var(--gray)}
+  .arsip[open] summary::before{content:"▾ "}
+  .arsip .list{margin-top:12px}
+  .arsip .batch{padding:16px 20px;box-shadow:none;opacity:.85}
+  .arsip .bnum{width:48px;height:48px;background:#C9D8EA}
+  .arsip .bnum b{font-size:19px}
+  .arsip .btitle{font-size:17px}
+  .arsip .go{background:#fff;color:var(--azure);border:1px solid var(--line);padding:9px 16px;font-size:14px}
+  .arsip .go:hover{background:var(--bg)}
   @media(max-width:620px){
     body{padding:36px 16px 56px}
     h1{font-size:30px}
@@ -53,10 +65,14 @@
   <h1>Video Ad Briefs</h1>
   <p class="lead">Arsip batch brief konten iklan video GM Mandarin. Tiap batch = satu set brief siap kasih ke kreator. Pilih batch di bawah.</p>
   <div class="divider"></div>
-  <div class="sec">Daftar Batch</div>
+  <div class="sec">Batch aktif</div>
   <div class="list" id="list">
     <!-- diisi otomatis oleh script di bawah -->
   </div>
+  <details class="arsip" id="arsipWrap">
+    <summary>Arsip batch lama <span id="arsipCount"></span></summary>
+    <div class="list" id="arsip"></div>
+  </details>
 
 </div>
 
@@ -74,7 +90,8 @@
         { label: 'Layer warm L3/L4/L5', cls: 'blue' },
         { label: 'Offer: kelas coba gratis' }
       ],
-      file: 'batch-01-agustus.html'
+      file: 'batch-01-agustus.html',
+      archived: true
     },
     {
       num: '02', month: 'SEP',
@@ -84,7 +101,8 @@
         { label: 'Konsep A-3 + A-1' },
         { label: 'Offer: trial gratis', cls: 'blue' }
       ],
-      file: 'batch-02-september.html'
+      file: 'batch-02-september.html',
+      archived: true
     },
     {
       num: '03', month: 'OKT',
@@ -94,7 +112,8 @@
         { label: 'Peluang + Pendidikan lanjut' },
         { label: 'Offer: trial 1 sesi gratis', cls: 'blue' }
       ],
-      file: 'batch-03-oktober.html'
+      file: 'batch-03-oktober.html',
+      archived: true
     },
     {
       num: '04', month: 'NOV',
@@ -105,8 +124,18 @@
         { label: 'Offer: trial gratis + Rp350 rb', cls: 'blue' }
       ],
       file: 'batch-04-november.html'
+    },
+    {
+      num: '05', month: 'DES',
+      title: 'Batch 5 · Desember 2026',
+      meta: '3 video · kelas anak · promo daftar bulan ini, kelas baru awal Januari · 9:16',
+      tags: [
+        { label: '1 react video peserta + 2 video promo' },
+        { label: 'Offer: daftar Rp0 + sesi pertama gratis', cls: 'blue' }
+      ],
+      file: 'batch-05-desember.html'
     }
-    // Tambah baris berikutnya di sini kalau mau siapin slot Desember, dst.
+    // Tambah batch berikutnya di sini. Batch lama: tambah archived: true biar pindah ke Arsip.
   ];
 
   // Cek apakah sebuah file ada di repo ini (HEAD dulu, fallback GET kalau host-nya nolak HEAD).
@@ -167,14 +196,23 @@
       '</div>';
   }
 
-  (async function init() {
-    var list = document.getElementById('list');
-    list.innerHTML = BATCHES.map(renderChecking).join('');
-    var rows = list.querySelectorAll('.batch');
-    var results = await Promise.all(BATCHES.map(function (b) { return fileExists(b.file); }));
-    BATCHES.forEach(function (b, i) {
-      rows[i].outerHTML = renderRow(b, results[i]);
-    });
+  async function fill(el, items) {
+    el.innerHTML = items.map(renderChecking).join('');
+    var rows = el.querySelectorAll('.batch');
+    var results = await Promise.all(items.map(function (b) { return fileExists(b.file); }));
+    items.forEach(function (b, i) { rows[i].outerHTML = renderRow(b, results[i]); });
+  }
+
+  (function init() {
+    var active = BATCHES.filter(function (b) { return !b.archived; }).reverse();
+    var old = BATCHES.filter(function (b) { return b.archived; }).reverse();
+    fill(document.getElementById('list'), active);
+    if (old.length) {
+      document.getElementById('arsipCount').textContent = '(' + old.length + ')';
+      fill(document.getElementById('arsip'), old);
+    } else {
+      document.getElementById('arsipWrap').remove();
+    }
   })();
 </script>
 </body>
